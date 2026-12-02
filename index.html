@@ -1,6 +1,681 @@
-<header class="site-hdr">
+<html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA NEWS | UNRIVALED UPDATE</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&family=Jost:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+
+<style>
+:root{
+  --bg:#fff;
+  --fg:#0a0a0a;
+  --mute:#6b6b6b;
+  --line:#0a0a0a;
+  --soft:#f0f0f0;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.site-hdr{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  height:72px;
+  background:#0a0a0a;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 34px;
+  border-bottom:1px solid #fff;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+}
+
+.logo svg{
+  width:118px;
+  height:auto;
+  display:block;
+}
+
+.site-hdr nav{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.site-hdr nav a{
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  padding:11px 13px;
+  transition:.2s ease;
+  white-space:nowrap;
+}
+
+.site-hdr nav a:hover{
+  background:#fff;
+  color:#000;
+}
+
+.site-hdr nav a.active{
+  background:#fff;
+  color:#000;
+}
+
+/* =========================
+   TICKER
+========================= */
+
+.ticker{
+  background:#0a0a0a;
+  color:#fff;
+  border-bottom:1px solid #fff;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.ticker-track{
+  display:inline-flex;
+  min-width:max-content;
+  animation:ticker 24s linear infinite;
+}
+
+.ticker-item{
+  font-family:Oswald,Arial,sans-serif;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:9px 30px;
+}
+
+@keyframes ticker{
+  from{
+    transform:translateX(0);
+  }
+  to{
+    transform:translateX(-50%);
+  }
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  width:100%;
+  padding:80px 7vw 55px;
+  border-bottom:1px solid var(--line);
+}
+
+.hero-inner{
+  max-width:1250px;
+  margin:0 auto;
+}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+
+.hero-tag::before{
+  content:"";
+  width:9px;
+  height:9px;
+  background:#0a0a0a;
+  display:block;
+}
+
+.hero h1{
+  font-family:Archivo Black,Arial,sans-serif;
+  font-size:clamp(48px,8vw,118px);
+  line-height:.91;
+  letter-spacing:-.055em;
+  text-transform:uppercase;
+  max-width:1200px;
+}
+
+.hero h1 mark{
+  background:#0a0a0a;
+  color:#fff;
+  padding:0 .08em;
+}
+
+.meta{
+  margin-top:34px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:22px;
+  align-items:center;
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+}
+
+.meta span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.meta span::before{
+  content:"";
+  width:5px;
+  height:5px;
+  background:#0a0a0a;
+}
+
+/* =========================
+   ARTICLE
+========================= */
+
+.article{
+  width:100%;
+  max-width:980px;
+  margin:0 auto;
+  padding:60px 30px 90px;
+}
+
+.article-lead{
+  font-family:Jost,Arial,sans-serif;
+  font-size:clamp(20px,2.3vw,28px);
+  line-height:1.45;
+  font-weight:500;
+  margin-bottom:40px;
+}
+
+.article p{
+  font-family:Jost,Arial,sans-serif;
+  font-size:17px;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.article h2{
+  font-family:Archivo Black,Arial,sans-serif;
+  font-size:clamp(30px,5vw,58px);
+  line-height:1;
+  text-transform:uppercase;
+  letter-spacing:-.04em;
+  margin:55px 0 25px;
+}
+
+.article strong{
+  font-weight:800;
+}
+
+.article ul{
+  list-style:none;
+  margin:30px 0 40px;
+  border-top:1px solid var(--line);
+}
+
+.article li{
+  display:grid;
+  grid-template-columns:130px 1fr;
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  font-family:Space Grotesk,Arial,sans-serif;
+}
+
+.article li strong{
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+
+.article li span{
+  color:#444;
+}
+
+/* =========================
+   INSTAGRAM
+========================= */
+
+.instagram-wrap{
+  width:100%;
+  margin:45px 0;
+  display:flex;
+  justify-content:center;
+}
+
+.instagram-media{
+  max-width:540px !important;
+  min-width:280px !important;
+  width:100% !important;
+}
+
+/* =========================
+   MORE
+========================= */
+
+.more{
+  background:#0a0a0a;
+  color:#fff;
+  padding:70px 7vw 85px;
+}
+
+.more-inner{
+  max-width:1250px;
+  margin:0 auto;
+}
+
+.more-title{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:35px;
+}
+
+.more-title h2{
+  font-family:Archivo Black,Arial,sans-serif;
+  font-size:clamp(38px,6vw,76px);
+  line-height:.9;
+  letter-spacing:-.05em;
+  text-transform:uppercase;
+}
+
+.more-title span{
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.more-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.more-card{
+  display:block;
+  border:1px solid #fff;
+  background:#0a0a0a;
+  transition:transform .25s ease,background .25s ease,color .25s ease;
+}
+
+.more-card:hover{
+  transform:translateY(-6px);
+  background:#fff;
+  color:#0a0a0a;
+}
+
+.more-img{
+  width:100%;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#222;
+}
+
+.more-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .35s ease;
+}
+
+.more-card:hover .more-img img{
+  transform:scale(1.04);
+}
+
+.more-copy{
+  padding:20px;
+}
+
+.more-copy h3{
+  font-family:Archivo Black,Arial,sans-serif;
+  font-size:clamp(20px,2.3vw,30px);
+  line-height:1;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.more-copy time{
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  background:#1d1d1f;
+  color:#fff;
+  margin-top:auto;
+}
+
+.footer-main{
+  padding:70px 7vw 60px;
+  max-width:1400px;
+  margin:0 auto;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:80px;
+}
+
+.footer-label{
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+  color:#aaa;
+}
+
+.footer-about h3{
+  font-family:Archivo Black,Arial,sans-serif;
+  font-size:clamp(42px,6vw,78px);
+  line-height:.88;
+  letter-spacing:-.05em;
+  text-transform:uppercase;
+  margin-bottom:28px;
+}
+
+.footer-about p{
+  max-width:600px;
+  color:#bbb;
+  font-family:Jost,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.7;
+}
+
+.ft-links{
+  list-style:none;
+}
+
+.ft-links li{
+  border-bottom:1px solid #444;
+}
+
+.ft-links li:first-child{
+  border-top:1px solid #444;
+}
+
+.ft-links a{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding:13px 0;
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:17px;
+  font-weight:700;
+  text-transform:uppercase;
+  transition:.2s ease;
+}
+
+.ft-links a:hover{
+  padding-left:8px;
+}
+
+.ft-links small{
+  width:25px;
+  color:#777;
+  font-size:10px;
+}
+
+.socials{
+  display:flex;
+  gap:10px;
+  margin-top:30px;
+}
+
+.socials a{
+  border:1px solid #555;
+  padding:9px 14px;
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  transition:.2s ease;
+}
+
+.socials a:hover{
+  background:#fff;
+  color:#000;
+  border-color:#fff;
+}
+
+.footer-bottom{
+  border-top:1px solid #444;
+  padding:22px 7vw;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.copyright{
+  color:#888;
+  font-family:Inter,Arial,sans-serif;
+  font-size:10px;
+  line-height:1.6;
+  max-width:800px;
+}
+
+.back-top{
+  border:0;
+  background:none;
+  color:#fff;
+  font-family:Space Grotesk,Arial,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+
+.footer-tape{
+  background:#fff;
+  color:#000;
+  overflow:hidden;
+  white-space:nowrap;
+}
+
+.footer-tape-track{
+  display:inline-block;
+  min-width:max-content;
+  padding:12px 0;
+  font-family:Archivo Black,Arial,sans-serif;
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  animation:tape 18s linear infinite;
+}
+
+@keyframes tape{
+  from{
+    transform:translateX(0);
+  }
+  to{
+    transform:translateX(-50%);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+  .site-hdr{
+    padding:0 18px;
+  }
+
+  .site-hdr nav{
+    gap:0;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+
+  .site-hdr nav::-webkit-scrollbar{
+    display:none;
+  }
+
+  .site-hdr nav a{
+    font-size:10px;
+    padding:10px 8px;
+  }
+
+  .logo svg{
+    width:95px;
+  }
+
+  .hero{
+    padding:60px 22px 45px;
+  }
+
+  .article{
+    padding:45px 22px 70px;
+  }
+
+  .more{
+    padding:55px 22px 65px;
+  }
+
+  .more-grid{
+    grid-template-columns:1fr;
+  }
+
+  .footer-main{
+    padding:55px 22px 45px;
+  }
+
+  .footer-grid{
+    grid-template-columns:1fr;
+    gap:50px;
+  }
+
+  .footer-bottom{
+    padding:20px 22px;
+  }
+}
+
+@media(max-width:600px){
+  .site-hdr{
+    height:64px;
+  }
+
+  .logo svg{
+    width:82px;
+  }
+
+  .site-hdr nav a{
+    font-size:9px;
+    padding:9px 7px;
+  }
+
+  .ticker-item{
+    font-size:11px;
+    padding:8px 20px;
+  }
+
+  .hero h1{
+    font-size:clamp(43px,14vw,70px);
+  }
+
+  .article li{
+    grid-template-columns:1fr;
+    gap:6px;
+  }
+
+  .footer-about h3{
+    font-size:48px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="site-hdr" id="o8nyjx">
+
   <a class="logo" href="https://home-page.lahoops.workers.dev/" aria-label="LA HOOPS">
-    ...
+
+    <!-- LA HOOPS LOGO -->
+    <svg viewBox="0 0 240 70" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <text x="0" y="48"
+            font-family="Arial Black,Arial,sans-serif"
+            font-size="48"
+            font-weight="900"
+            fill="#fff"
+            letter-spacing="-3">
+        LA
+      </text>
+
+      <text x="73" y="48"
+            font-family="Arial Black,Arial,sans-serif"
+            font-size="48"
+            font-weight="900"
+            fill="#fff"
+            letter-spacing="-3">
+        HOOPS
+      </text>
+
+      <circle cx="212" cy="17" r="7" fill="#fff"/>
+    </svg>
+
   </a>
 
   <nav>
@@ -12,4 +687,363 @@
     <a href="https://main-page-euro.lahoops.workers.dev/">EURO</a>
     <a href="https://contact-us.lahoops.workers.dev/">CONTACT US</a>
   </nav>
+
 </header>
+
+
+<!-- =========================
+     TICKER
+========================= -->
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Club Nights Are Back ★</span>
+    <span class="ticker-item">Unrivaled Season 3 ★</span>
+    <span class="ticker-item">Club Nights Are Back ★</span>
+    <span class="ticker-item">Unrivaled Season 3 ★</span>
+    <span class="ticker-item">Club Nights Are Back ★</span>
+    <span class="ticker-item">Unrivaled Season 3 ★</span>
+  </div>
+</div>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-tag">
+      Season 3 · Club Nights
+    </div>
+
+    <h1>
+      Unrivaled Said <mark>“Surprise”</mark> — Club Nights Are Back
+    </h1>
+
+    <div class="meta">
+      <span>25 November, 2026</span>
+      <span>By Hirai</span>
+      <span>Unrivaled</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =========================
+     ARTICLE
+========================= -->
+
+<main class="article">
+
+  <p class="article-lead">
+    Unrivaled is bringing Club Nights back for Season 3, giving fans another chance to experience the league beyond the court.
+  </p>
+
+  <p>
+    The league revealed the return of its Club Nights experience on Instagram, bringing all eight Season 3 clubs to Sephora Arena in Miami throughout the season.
+  </p>
+
+  <div class="instagram-wrap">
+    <blockquote
+      class="instagram-media"
+      data-instgrm-permalink="https://www.instagram.com/p/DgGS-3HI_bm/"
+      data-instgrm-version="14">
+    </blockquote>
+  </div>
+
+  <p>
+    The first Club Night belongs to <strong>Mist</strong>, with the club taking over Sephora Arena on Wednesday, January 20. The remaining clubs will follow across January, February and March.
+  </p>
+
+  <p>
+    The Club Nights schedule gives each team its own moment while adding another layer to the Unrivaled experience. From the arena atmosphere to the club identities, every night is designed to feel different.
+  </p>
+
+  <h2>
+    All Eight Club Nights
+  </h2>
+
+  <ul>
+    <li>
+      <strong>Mist</strong>
+      <span>Wednesday, January 20 · Sephora Arena · Miami</span>
+    </li>
+
+    <li>
+      <strong>Hive</strong>
+      <span>Saturday, January 30 · Sephora Arena · Miami</span>
+    </li>
+
+    <li>
+      <strong>Rose</strong>
+      <span>Sunday, January 31 · Sephora Arena · Miami</span>
+    </li>
+
+    <li>
+      <strong>Phantom</strong>
+      <span>Monday, February 1 · Sephora Arena · Miami</span>
+    </li>
+
+    <li>
+      <strong>Vinyl</strong>
+      <span>Sunday, February 7 · Sephora Arena · Miami</span>
+    </li>
+
+    <li>
+      <strong>Breeze</strong>
+      <span>Monday, February 8 · Sephora Arena · Miami</span>
+    </li>
+
+    <li>
+      <strong>Laces</strong>
+      <span>Sunday, February 28 · Sephora Arena · Miami</span>
+    </li>
+
+    <li>
+      <strong>Lunar Owls</strong>
+      <span>Monday, March 1 · Sephora Arena · Miami</span>
+    </li>
+  </ul>
+
+  <p>
+    The return of Club Nights adds another reason to keep an eye on Season 3, especially as Unrivaled continues to build its own visual identity around its clubs, players and fan experience.
+  </p>
+
+  <p>
+    And with eight clubs taking the spotlight across the season, Miami is set to get a very different version of Unrivaled every time Club Night rolls around.
+  </p>
+
+</main>
+
+
+<!-- =========================
+     MORE FROM LA NEWS
+========================= -->
+
+<section class="more">
+  <div class="more-inner">
+
+    <div class="more-title">
+      <h2>More<br>From LA News</h2>
+      <span>Keep Reading</span>
+    </div>
+
+    <div class="more-grid" id="moreGrid"></div>
+
+  </div>
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <div class="footer-main">
+
+    <div class="footer-grid">
+
+      <div class="footer-about">
+
+        <div class="footer-label">
+          About Us
+        </div>
+
+        <h3>
+          LA<br>HOOPS
+        </h3>
+
+        <p>
+          An independent women's basketball media and journalism platform, blending sports journalism, visual storytelling and interactive digital experiences.
+        </p>
+
+        <div class="socials">
+
+          <a
+            href="https://www.instagram.com/lahoops.co?fqnt=MXFiZDE4bmZtNmJqNw=="
+            target="_blank"
+            rel="noopener">
+            Instagram
+          </a>
+
+          <a
+            href="https://www.threads.com/@lahoops.co"
+            target="_blank"
+            rel="noopener">
+            Threads
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div>
+
+        <div class="footer-label">
+          Explore
+        </div>
+
+        <ul class="ft-links" id="tbditc">
+
+          <li>
+            <a href="https://home-page.lahoops.workers.dev/">
+              <small>01</small>
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a href="https://main-page-news.lahoops.workers.dev/">
+              <small>02</small>
+              News
+            </a>
+          </li>
+
+          <li>
+            <a href="https://main-page-wnba.lahoops.workers.dev/">
+              <small>03</small>
+              WNBA
+            </a>
+          </li>
+
+          <li>
+            <a href="https://main-page-unrivaled.lahoops.workers.dev/">
+              <small>04</small>
+              Unrivaled
+            </a>
+          </li>
+
+          <li>
+            <a href="https://main-page-project-b-basketball.lahoops.workers.dev/">
+              <small>05</small>
+              Project B
+            </a>
+          </li>
+
+          <li>
+            <a href="https://main-page-euro.lahoops.workers.dev/">
+              <small>06</small>
+              Euro
+            </a>
+          </li>
+
+          <li>
+            <a href="https://contact-us.lahoops.workers.dev/">
+              <small>07</small>
+              Contact Us
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="footer-bottom">
+
+    <div class="copyright">
+      © 2026 LA Hoops. All rights reserved.
+      LA Hoops is an independent basketball platform and is not affiliated with or endorsed by any league, team, player, or media organization.
+    </div>
+
+    <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      Back to Top ↑
+    </button>
+
+  </div>
+
+
+  <div class="footer-tape">
+    <div class="footer-tape-track">
+      LA HOOPS ★ WHERE HER GAME BECOMES ART ★ LA HOOPS ★ WHERE HER GAME BECOMES ART ★ LA HOOPS ★ WHERE HER GAME BECOMES ART ★
+    </div>
+  </div>
+
+</footer>
+
+
+<!-- =========================
+     SCRIPTS
+========================= -->
+
+<script async src="https://www.instagram.com/embed.js"></script>
+
+<script>
+/* =========================
+   MORE FROM LA NEWS
+========================= */
+
+var MORE = [
+
+  {
+    img:'https://sg-imgs.dealroom.co/961574c5cb9d8103523be9477d4bd4fe.jpg?auto=compress&cs=origin',
+    title:'PROJECT B: AROUND THE WORLD',
+    date:'November 27, 2026',
+    url:'https://lahoops.github.io/project-B-intro/'
+  },
+
+  {
+    img:'https://leadersgroup-sbj-prod.web.arc-cdn.net/resizer/v2/AOXZHNXAIZEV5N6IZHSUZPBWRE.jpg?auth=23b2d5ee10b6da94343deeef857341fbec759daa689751d633635356e58f6b08&width=800&height=533',
+    title:'UNRIVALED SEASON 3 ROSTER ARE HERE',
+    date:'November 2026',
+    url:'https://lahoops.github.io/unrivaledroster2k27/'
+  },
+
+  {
+    img:'https://www.aljazeera.com/wp-content/uploads/2026/10/AFP__20261017__2300712802__v1__HighRes__2026WnbaFinalsGameOne-1792304686.jpg?resize=770%2C513&quality=80',
+    title:'The Valkyries’ teamwork to chase the dream',
+    date:'November 19, 2026',
+    url:'https://lahoops.github.io/valkr-weapon/'
+  }
+
+];
+
+
+var grid = document.getElementById('moreGrid');
+
+MORE.forEach(function(item){
+
+  var card = document.createElement('a');
+
+  card.className = 'more-card';
+  card.href = item.url;
+  card.target = '_self';
+
+  card.innerHTML = `
+    <div class="more-img">
+      <img
+        src="${item.img}"
+        alt="${item.title}"
+        loading="lazy"
+      >
+    </div>
+
+    <div class="more-copy">
+      <h3>${item.title}</h3>
+      <time>${item.date}</time>
+    </div>
+  `;
+
+  var img = card.querySelector('img');
+
+  img.addEventListener('error', function(){
+    this.style.display = 'none';
+  });
+
+  grid.appendChild(card);
+
+});
+</script>
+
+</body>
+</html>
+```
